@@ -6,7 +6,7 @@
 
 ## About Hosting Kokoro TTS
 
-One service, no database, no volume. The image carries the Kokoro v1.0 model as ONNX in two precisions and picks one from the memory your service has: the 8-bit model under 2 GB, the full-precision model at 2 GB or more. Nothing is downloaded at boot, so a deploy is ready in seconds. Requests need the generated `API_KEY`. The server sizes its work to the service's memory limit and hands memory back after each request, so it idles at about 180 MB.
+One service, no database, no volume. The image carries the Kokoro v1.0 model as ONNX in two precisions and picks one from the memory your service has: the 8-bit model under 2 GB, the full-precision model at 2 GB or more. Nothing is downloaded at boot, so a deploy is ready in seconds. Requests need the generated `API_KEY`. The server sizes its work to the service's memory limit and hands memory back after each request, so it idles at about 260 MB on Railway's meter.
 
 ## Common Use Cases
 
@@ -54,7 +54,7 @@ With an OpenAI SDK, set the base URL to `https://<your-domain>/v1` and the API k
 
 Notes and limits:
 
-- Speed: on one shared vCPU, speech is generated at about real time, so a minute of audio takes about a minute. More vCPUs make it faster, up to 4 threads.
+- Speed: on a 0.5 GB service with one vCPU, a minute of audio took about 20 seconds to generate. More vCPUs make it faster, up to 4 threads.
 - Requests are answered one at a time; others wait in line. The whole audio is returned when it is done, not streamed.
 - On a service under 1 GB, long sentences are generated in shorter pieces, split at punctuation first. Give the service 1 GB or more for longer pieces, and 2 GB for the full-precision model.
 - Japanese and Chinese voices are in the model, but this server pronounces their text with espeak-ng, which reads them poorly. Use the other languages.
