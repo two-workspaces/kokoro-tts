@@ -8,7 +8,7 @@ ARG ONNXRUNTIME_VERSION=1.32.0
 # upgrade: pypi starlette
 ARG STARLETTE_VERSION=1.10.0
 # upgrade: pypi uvicorn
-ARG UVICORN_VERSION=0.54.0
+ARG UVICORN_VERSION=0.57.0
 # upgrade: pypi soundfile
 ARG SOUNDFILE_VERSION=0.14.0
 
