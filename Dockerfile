@@ -6,9 +6,9 @@ ARG KOKORO_ONNX_VERSION=0.6.1
 # upgrade: pypi onnxruntime
 ARG ONNXRUNTIME_VERSION=1.32.0
 # upgrade: pypi starlette
-ARG STARLETTE_VERSION=1.10.0
+ARG STARLETTE_VERSION=1.11.2
 # upgrade: pypi uvicorn
-ARG UVICORN_VERSION=0.57.0
+ARG UVICORN_VERSION=0.58.0
 # upgrade: pypi soundfile
 ARG SOUNDFILE_VERSION=0.14.0
 
